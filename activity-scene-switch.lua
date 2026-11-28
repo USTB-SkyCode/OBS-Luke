@@ -31,8 +31,8 @@ active_seconds    = 0.4
 away_seconds      = 10
 screen_compare    = true
 screen_area       = "primary" -- "primary" or "all"
-capture_seconds   = 1
-hash_threshold    = 6
+capture_seconds   = 2
+hash_threshold    = 4
 
 --------------------------------------------------------------------------
 -- Runtime state
@@ -547,8 +547,8 @@ function script_defaults(settings)
 	obs.obs_data_set_default_double(settings, "away_seconds", 10)
 	obs.obs_data_set_default_bool(settings, "screen_compare", true)
 	obs.obs_data_set_default_string(settings, "screen_area", "primary")
-	obs.obs_data_set_default_double(settings, "capture_seconds", 1)
-	obs.obs_data_set_default_int(settings, "hash_threshold", 6)
+	obs.obs_data_set_default_double(settings, "capture_seconds", 2)
+	obs.obs_data_set_default_int(settings, "hash_threshold", 4)
 end
 
 function script_properties()

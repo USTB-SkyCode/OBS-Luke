@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Installs the OBS-Luke scene collection, profile and Lua script into the local OBS Studio.
@@ -631,6 +631,11 @@ foreach ($key in @('video_device_id', 'last_video_device_id')) {
     $sceneText = $result.Text
     if ($result.Changed -gt 0) { $changeLog.Add("摄像头的 $key -> 空（需要手动选择设备）") }
 }
+foreach ($key in @('device_id', 'audio_device_id', 'last_audio_device_id')) {
+    $result = Set-JsonString -Text $sceneText -KeyPattern ('"' + $key + '"') -JsonValue ''
+    $sceneText = $result.Text
+    if ($result.Changed -gt 0) { $changeLog.Add("音频设备的 $key -> 空（需要手动选择设备）") }
+}
 
 if ($sceneText -match [regex]::Escape($ScriptToken) -or $sceneText -match [regex]::Escape($AssetsToken)) {
     Write-Warn2 '场景集合里仍有未替换的占位符。'
@@ -720,8 +725,9 @@ if ($nvidia.Count -eq 0) {
     Write-Ok "检测到 NVIDIA 显卡（$($nvidia[0].Name)），nvenc 可用。"
 }
 
-$manual.Add('场景「电脑桌面」→ 显示器采集 → 属性：选择要抓取的显示器（monitor_id 已置为未指定）')
+$manual.Add('场景「电脑桌面」→ 显示器采集 → 属性：选择要抓取的显示器')
 $manual.Add('场景「电脑桌面」/「教室实景」→ 视频采集 → 属性：选择摄像头设备')
+$manual.Add('场景「电脑桌面」/「教室实景」→ 麦克风 / 本机音频 → 属性：选择音频设备')
 $manual.Add('设置 → 直播：填写推流服务器与推流密钥（service.json 里是空的）')
 $manual.Add('设置 → 音频：确认默认麦克风，并试听压缩器/扩展器的阈值是否合适')
 $manual.Add('启动 OBS 后确认场景集合与配置档案都显示为「讲课」，画面正常再开播')

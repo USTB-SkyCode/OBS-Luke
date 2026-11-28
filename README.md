@@ -27,8 +27,8 @@ OBS录课妙妙脚本(自动在电脑屏幕与外置摄像头之间切镜头)
 | Idle time before away (seconds) | 10 | 无操作持续多久算“离开” |
 | Screen change detection (prevents the away state) | 开 | 画面变化会阻止“离开” |
 | Screen capture area | Primary monitor | 对比的画面区域；另一个值是 All monitors |
-| Screen compare interval (seconds) | 1 | 画面对比间隔（0.5–60） |
-| Screen change threshold (bits of 64) | 6 | dHash 汉明距离达到该值算“画面在变” |
+| Screen compare interval (seconds) | 2 | 画面对比间隔（0.5–60） |
+| Screen change threshold (bits of 64) | 4 | dHash 汉明距离达到该值算“画面在变” |
 
 ### 行为细节
 

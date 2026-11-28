@@ -16,11 +16,6 @@
     "transition_duration": 500,
     "transitions": [
         {
-            "name": "色彩淡入淡出",
-            "id": "fade_to_color_transition",
-            "settings": {}
-        },
-        {
             "name": "亮度擦除",
             "id": "wipe_transition",
             "settings": {
@@ -36,6 +31,11 @@
                 "direction": "left",
                 "swipe_in": true
             }
+        },
+        {
+            "name": "色彩淡入淡出",
+            "id": "fade_to_color_transition",
+            "settings": {}
         }
     ],
     "quick_transitions": [
@@ -61,17 +61,10 @@
             "fade_to_black": true
         }
     ],
-    "saved_projectors": [
-        {
-            "monitor": 1,
-            "type": 2,
-            "geometry": "AdnQywADAAAAAAeHAAAAAAAADXgAAANYAAAHgAAAAAAAAA1/AAADXwAAAAEABAAABgAAAAeAAAAAAAAADX8AAANf",
-            "alwaysOnTopOverridden": false
-        }
-    ],
+    "saved_projectors": [],
     "preview_locked": false,
     "scaling_enabled": false,
-    "scaling_level": -11,
+    "scaling_level": -14,
     "scaling_off_x": 0.0,
     "scaling_off_y": 0.0,
     "virtual-camera": {
@@ -383,7 +376,7 @@
                     "id": "gpu_delay",
                     "versioned_id": "gpu_delay",
                     "settings": {
-                        "delay_ms": 100
+                        "delay_ms": 150
                     },
                     "mixers": 0,
                     "sync": 0,
@@ -412,7 +405,7 @@
             "versioned_id": "wasapi_output_capture",
             "settings": {},
             "mixers": 194,
-            "sync": 0,
+            "sync": 150000000,
             "flags": 0,
             "volume": 0.7079457640647888,
             "balance": 0.5,
@@ -543,7 +536,7 @@
                             "x": 0.0,
                             "y": 0.0
                         },
-                        "scale_filter": "disable",
+                        "scale_filter": "area",
                         "blend_method": "default",
                         "blend_type": "normal",
                         "show_transition": {
@@ -813,8 +806,8 @@
             "id": "dshow_input",
             "versioned_id": "dshow_input",
             "settings": {
-                "last_resolution": "1280x720",
-                "resolution": "1280x720",
+                "last_resolution": "1920x1080",
+                "resolution": "1920x1080",
                 "flip_vertically": false,
                 "frame_interval": 0,
                 "res_type": 0,
@@ -855,7 +848,7 @@
             "versioned_id": "wasapi_input_capture",
             "settings": {},
             "mixers": 193,
-            "sync": 0,
+            "sync": 100000000,
             "flags": 0,
             "volume": 1.0,
             "balance": 0.5,
@@ -884,7 +877,7 @@
                     "versioned_id": "expander_filter",
                     "settings": {
                         "ratio": 8.0,
-                        "threshold": -36.0
+                        "threshold": -48.0
                     },
                     "mixers": 255,
                     "sync": 0,
